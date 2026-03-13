@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+}
+
+:root {
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+/* Thème Fruit — pages candidat */
+.candidat-app {
+  --fruit-bg: #fffbf5;
+  --fruit-bg-alt: #fef7ed;
+  --fruit-accent: #e85d3b;
+  --fruit-accent-light: #ff8f73;
+  --fruit-mint: #6bcf7f;
+  --fruit-sage: #a8d5ba;
+  --fruit-text: #2d3436;
+  --fruit-text-soft: #636e72;
+  --fruit-shadow: rgba(232, 93, 59, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+  }
+  .candidat-app {
+    --fruit-bg: #1a1d21;
+    --fruit-bg-alt: #252a30;
+    --fruit-accent: #ff8f73;
+    --fruit-accent-light: #ffb199;
+    --fruit-mint: #7dd88f;
+    --fruit-sage: #5a9e6e;
+    --fruit-text: #f1f5f9;
+    --fruit-text-soft: #94a3b8;
+    --fruit-shadow: rgba(255, 143, 115, 0.2);
+  }
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* Safe-area pour iPhone (encoche, barre d'accueil) */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Défilement fluide sur iOS */
+.overflow-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Composants Fruit — candidat */
+.candidat-app [role="progressbar"] + div,
+.candidat-app .bg-blue-600 {
+  background: var(--fruit-accent) !important;
+}
+.candidat-app input:focus {
+  --tw-ring-color: var(--fruit-accent);
+}
+.candidat-app .shadow-xl {
+  box-shadow: 0 25px 50px -12px var(--fruit-shadow);
+}
+
+/* ProgressBar et inputs dans le thème Fruit */
+.candidat-app .progress-fruit .progress-bar-fill {
+  background: var(--fruit-accent) !important;
+}
+.candidat-app input:focus {
+  --tw-ring-color: var(--fruit-accent);
+}
+.candidat-app .progress-fill {
+  background: var(--fruit-accent);
+}
